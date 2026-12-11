@@ -1,4 +1,4 @@
-import { rewriteHref, isExternalHref } from "./links";
+import { sanitizeContentHref, isExternalHref } from "./links";
 
 function escapeHtml(s: string): string {
   return s
@@ -14,7 +14,8 @@ export function renderInline(raw: string): string {
 
   // [texto](url)
   s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, url: string) => {
-    const href = rewriteHref(url.trim());
+    const href = sanitizeContentHref(url.trim());
+    if (!href) return renderInlineNoLinks(label);
     const ext = isExternalHref(href);
     const rel = ext ? ' rel="noopener noreferrer"' : "";
     const target = ext ? ' target="_blank"' : "";

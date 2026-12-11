@@ -7,7 +7,7 @@ import {
   imageExists,
 } from "../../lib/blocks";
 import { renderInline } from "../../lib/inline";
-import { rewriteHref, isExternalHref } from "../../lib/links";
+import { sanitizeContentHref, isExternalHref } from "../../lib/links";
 
 interface Props {
   nodes: ContentNode[];
@@ -135,14 +135,13 @@ function imageAlt(block: ContentBlock, pageContext: string): string {
         imgEl
       );
 
+      const wrapHref = block.link ? sanitizeContentHref(block.link) : null;
       const linked =
-        block.link && exists ? (
+        wrapHref && exists ? (
           <a
-            href={rewriteHref(block.link)}
+            href={wrapHref}
             class="block no-underline"
-            {...(isExternalHref(rewriteHref(block.link))
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
+            {...(isExternalHref(wrapHref) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
             {inner}
           </a>

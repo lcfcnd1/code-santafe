@@ -8,6 +8,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "verify:images": "node scripts/verify-images.mjs",
+    "verify:google-assets": "node scripts/verify-no-google-assets.mjs",
+    "verify": "npm run verify:images && npm run build && npm run verify:google-assets",
     "preview": "astro preview",
     "astro": "astro"
   },

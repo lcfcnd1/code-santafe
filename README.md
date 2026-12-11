@@ -42,6 +42,18 @@ Salida: **`dist/`** (directorio a configurar en Cloudflare Pages).
 - [Estado de imágenes](docs/ESTADO-IMAGENES.md)
 - [Lista de páginas](docs/pages-list.txt)
 
-## Estado actual
+## Verificación
 
-**Fase 2:** Render de bloques desde `pages.json`, lightbox en galerías, home con hero real y archivo completo. Imágenes **427/618** (img-1…img-3). Pendiente: img-4, img-5 y reporte final.
+```bash
+npm run verify
+```
+
+Comprueba imágenes, build estático y ausencia de assets de Google en `dist/`.
+
+## Documentación
+
+- [Reporte final](docs/REPORTE-FINAL.md)
+
+## Estado
+
+Migración completa (109 páginas inventariadas, 103 publicadas, 618 imágenes locales).
