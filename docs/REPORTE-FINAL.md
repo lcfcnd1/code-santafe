@@ -49,6 +49,7 @@ Opcional en CI: `npm run verify` como paso previo al deploy.
 - Tipografía **Bitter** empaquetada (`@fontsource/bitter`), sin Google Fonts.
 - Tras `npm run build`, `npm run verify:google-assets` comprueba **0 referencias a assets de Google** en `dist/` (html/css/js): sin `googleusercontent`, `gstatic`, ni imágenes alojadas en `sites.google.com`.
 - **Sí se mantienen** enlaces normales a Forms, Drive, YouTube, Facebook, mapas y otros sitios del ecosistema CODE en dominios de Google (solo como `<a href>`, no como assets del sitio).
+- En el HTML exportado, muchas imágenes tenían `link` al sitio clásico `observatoriocode/...jpg` (404); el build usa el archivo local y **no** envuelve la foto en ese enlace.
 
 ## Páginas no publicadas (vacías en el sitio viejo)
 
