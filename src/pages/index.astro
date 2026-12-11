@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config/site";
+
+/** Hero provisional hasta llegar home-02.jpg (img-2+) */
+const heroImage = "/images/actividades-01.jpg";
+---
+
+<BaseLayout>
+  <section class="relative overflow-hidden border-b border-code-border">
+    <div class="absolute inset-0 bg-gradient-to-t from-code-bg via-code-bg/80 to-code-bg/30" />
+    <div class="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="text-sm font-semibold uppercase tracking-widest text-code-accent">Santa Fe, Argentina</p>
+      <h1 class="mt-2 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
+        {site.name}
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-code-muted">{site.tagline}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="/cartelera-del-planetario"
+          class="rounded-full bg-code-accent px-6 py-3 font-semibold text-code-bg no-underline hover:bg-code-accent-dim"
+        >
+          Cartelera del planetario
+        </a>
+        <a
+          href="/escuelas-turnos"
+          class="rounded-full border border-code-border px-6 py-3 font-semibold text-code-text no-underline hover:border-code-accent hover:text-code-accent"
+        >
+          Turnos escolares
+        </a>
+        <a
+          href="/hazte-miembro-del-code"
+          class="rounded-full border border-code-brand-red/60 px-6 py-3 font-semibold text-code-text no-underline hover:border-code-brand-red"
+        >
+          Hacete socio
+        </a>
+      </div>
+    </div>
+    <img
+      src={heroImage}
+      alt="Complejo Astronómico CODE en la Costanera Oeste, junto a la Laguna Setúbal"
+      class="absolute inset-0 -z-10 h-full w-full object-cover opacity-40"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12">
+  <div class="grid gap-6 md:grid-cols-3">
+      <article class="rounded-xl border border-code-border bg-code-surface p-6">
+        <h2 class="text-xl text-code-accent">Horarios</h2>
+        <p class="mt-2 text-code-muted">{site.schedule.summary}</p>
+        <p class="mt-2 text-sm">
+          Funciones de planetario: {site.schedule.planetarium.join(", ")} h
+        </p>
+        <a class="mt-4 inline-block text-sm font-semibold no-underline" href="/horarios-de-atención">
+          Más información →
+        </a>
+      </article>
+      <article class="rounded-xl border border-code-border bg-code-surface p-6">
+        <h2 class="text-xl text-code-accent">Qué hay para ver</h2>
+        <ul class="mt-2 list-inside list-disc text-sm text-code-muted">
+          <li>Planetario digital Full Dome</li>
+          <li>Observatorio y cúpulas</li>
+          <li>Museos del aire, del espacio y más</li>
+        </ul>
+        <a class="mt-4 inline-block text-sm font-semibold no-underline" href="/museos">Museos →</a>
+      </article>
+      <article id="contacto" class="rounded-xl border border-code-border bg-code-surface p-6">
+        <h2 class="text-xl text-code-accent">Cómo llegar</h2>
+        <p class="mt-2 text-sm text-code-muted">
+          {site.address.street}, {site.address.area}
+        </p>
+        <p class="mt-2 text-sm">
+          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+        </p>
+        <p class="mt-2 text-sm">
+          WhatsApp: <a href={`https://wa.me/${site.whatsapp}`}>{site.phone}</a>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-t border-code-border bg-code-surface/50 py-10">
+    <div class="mx-auto max-w-6xl px-4 text-center">
+      <p class="text-code-muted">
+        Scaffold del nuevo sitio — el contenido completo de las 109 páginas se importará cuando lleguen todas las
+        imágenes (img-2…img-5).
+      </p>
+    </div>
+  </section>
+</BaseLayout>

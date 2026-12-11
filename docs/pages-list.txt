@@ -1,0 +1,109 @@
+1	home	Home
+2	home/vistas-del-code-desde-el-espacio	Vistas del CODE desde el espacio
+3	congreso-liada-2026	Congreso LIADA 2026
+4	untitled-page_1	Untitled page
+5	untitled-page_2	Untitled page
+6	disertantes-del-congreso-liada-2026	Disertantes del Congreso LIADA 2026
+7	sección-meteorítica-code-liada	Sección Meteorítica CODE-LIADA
+8	afelio-y-perihelio	AFELIO Y PERIHELIO
+9	amaneceres-y-atardeceres-desde-el-code	Amaneceres y atardeceres desde el CODE
+10	cartelera-del-planetario	Cartelera del Planetario
+11	enlaces-de-interés-general	ENLACES DE INTERÉS GENERAL
+12	planetario-goto-ex-3-oscar-alfredo-turone	Planetario GOTO EX-3 "Oscar Alfredo Turone"
+13	untitled-page	Untitled page
+14	imágenes-del-code	Imágenes del CODE
+15	expocode-2026	ExpoCODE 2026
+16	memoria-code-2025	MEMORIA CODE 2025
+17	curso-intensivo-de-verano-fiq-code	Curso Intensivo de Verano FIQ-CODE
+18	programa-de-radio	Programa de Radio
+19	museos	MUSEOS
+20	in-memorian-prof-victorio-capolongo	IN MEMORIAN: Prof. Victorio Capolongo
+21	telescopio-cooke-and-sons-de-1912	Telescopio Cooke and Sons de 1912
+22	prof-victorio-capolongo	Prof. Victorio Capolongo
+23	premios-smc-code-concurso-38-de-arme-rosario	Premios SMC CODE Concurso 38 de ARME Rosario
+24	porqué-los-planetas-no-se-alinean	¿Porqué los planetas no se alinean?
+25	público-en-general	Público en General
+26	la-noche-de-los-museos-2024	La Noche de los Museos 2024
+27	gran-evento-solidario	Gran Evento Solidario
+28	predio-del-code	Predio del CODE
+29	solsticio-de-invierno-o-de-junio-2026	Solsticio de Invierno o de Junio 2026
+30	cometa-2023-a3	Cometa 2023 A3.
+31	museo-del-aire-y-del-espacio	Museo del Aire y del Espacio
+32	institucionales	INSTITUCIONALES
+33	logo-code-en-png-para-descargar	Logo CODE en png para descargar
+34	publicaciones-del-desarrollo-de-las-obras	Publicaciones del desarrollo de las obras
+35	cursos-talleres	CURSOS - TALLERES
+36	planetarios-el-primero-y-el-último-en-un-siglo	PLANETARIOS: El Primero...y el Último en Un Siglo
+37	sección-modelismo	Sección Modelismo
+38	actividades	ACTIVIDADES
+39	escuelas-facultades-institutos-educativos	ESCUELAS. Facultades-Institutos Educativos
+40	nueva-generación-de-astrónomos-cursos-de-astronomía-elemental	Nueva generación de astrónomos. Cursos de astronomía elemental
+41	grupos-escuelas-turistas	GRUPOS: ESCUELAS - TURISTAS
+42	escuelas-turnos	ESCUELAS. TURNOS
+43	noticias-del-universo	Noticias del UniVerso
+44	museo-del-aire-y-del-espacio-code	Museo del Aire y del Espacio CODE
+45	visitantes-y-homenajes	Visitantes y homenajes
+46	presentación-del-planetario-full-dome-code-22-de-agosto-de-2023	Presentación del Planetario Full Dome CODE - 22 de Agosto de 2023
+47	codetienda-codestore	CODEtienda - CODEstore
+48	conjunción-venus-júpiter-de-marzo-2023	Conjunción Venus-Júpiter de Marzo 2023
+49	luces-extrañas-en-la-laguna-setúbal	"Luces extrañas en la laguna Setúbal"
+50	untitled-page_3	Untitled page
+51	noche-de-observación-lunar-2022	"Noche de Observación Lunar 2022"
+52	solicitud-de-material-para-la-sala-de-exposiciones-expoespacio	Solicitud de Material para la Sala de Exposiciones "ExpoEspacio"
+53	repercusiones-en-los-medios	Repercusiones en los Medios
+54	acta-de-constitución-del-code	Acta de Constitución del CODE
+55	declaratorias-60-aniversario-del-code	Declaratorias 60° Aniversario del CODE
+56	placa-de-la-fundación-del-observatorio-astronómico-code	Placa de la Fundación del Observatorio Astronómico CODE
+57	eclipse-parcial-de-sol-del-30-04-22	Eclipse Parcial de Sol del 30.04.22
+58	eclipse-anular-de-sol-parcial-para-santa-fe	Eclipse Anular de Sol. Parcial para Santa Fe
+59	eclipse-total-de-luna-2022	Eclipse Total de Luna 2022
+60	fiq-y-ngs-marzo-2022	FIQ y NGs Marzo 2022
+61	semana-mundial-del-espacio-en-rafaela	Semana Mundial del Espacio en Rafaela
+62	materia-electiva-astronomía-básica-y-ciencia-espacial-fiqunl	Materia Electiva Astronomía Básica y Ciencia Espacial FIQ/UNL
+63	historia-del-code	Historia del CODE
+64	hazte-miembro-del-code	Hazte Miembro del CODE
+65	donaciones	Donaciones
+66	miembros-activos-del-code	Miembros Activos del CODE
+67	pro-am-code-profesional-amateur	Pro-Am CODE. Profesional-Amateur
+68	aula-de-astronomía-code	Aula de astronomía CODE
+69	el-cometa-leonard-desde-el-code	El cometa Leonard desde el CODE
+70	fulldome-y-educación-un-formato-con-un-alto-potencial-pedagógico	Fulldome y Educación: Un formato con un alto potencial pedagógico
+71	solsticio-de-verano-2026	Solsticio de Verano 2026
+72	solicitud-de-socio-y-formas-de-pago	Solicitud de socio y formas de pago
+73	observatorio-astronómico-móvil	Observatorio Astronómico Móvil
+74	campaña-de-socios-code-202223	Campaña de Socios CODE 2022/23
+75	actividades-del-fin-de-semana	Actividades del Fin de Semana
+76	declaratorias	Declaratorias
+77	declaratorias-de-interés-del-futuro-planetario-del-code	Declaratorias de Interés del futuro Planetario del CODE
+78	diploma-de-honor-para-el-code	Diploma de Honor para el CODE
+79	solsticio-de-verano-2018	Solsticio de Verano 2018
+80	estrella-sao-230992-coghlan	Estrella SAO 230992 Coghlan
+81	yo-estuve-allí-cuando-partió-el-apollo-11-a-la-luna	"Yo estuve allí cuando partió...el Apollo 11 a la Luna..."
+82	acto-de-vandalismo-contra-el-code	Acto de vandalismo contra el CODE
+83	ampliación-de-la-expoespacio	Ampliación de la ExpoEspacio
+84	astrofotografía-code	Astrofotografía CODE
+85	certificados-de-existencia-y-de-subsistencia-del-code	Certificados de Existencia y de Subsistencia del CODE
+86	cuando-el-ovni-es-un-herbicida	Cuando el "OVNI" es un herbicida...
+87	eclipse-total-de-luna-del-27-al-28-de-septiembre-de-2015	Eclipse Total de Luna del 27 al 28 de Septiembre de 2015
+88	eclipse-total-de-sol-del-2-de-julio-de-2019	Eclipse Total de Sol del 2 de Julio de 2019
+89	el-gran-telescopio-de-olimpio-chiarelli	El gran telescopio de Olimpio Chiarelli
+90	equinoccio-de-primavera-2026	Equinoccio de Primavera 2026
+91	equinoccio-de-primavera-2025	Equinoccio de Primavera 2025
+92	grupos-solicitud-de-turno-visita-al-observatorio	Grupos: Solicitud de turno visita al Observatorio
+93	halo-solar-del-sábado-25-de-enero-de-2014	Halo solar del sábado 25 de Enero de 2014
+94	horarios-de-atención	Horarios de atención
+95	inauguración-del-observatorio-astronómico-de-reconquista	Inauguración del Observatorio Astronómico de Reconquista
+96	inscripción-afip-del-code	Inscripción AFIP del CODE
+97	instrumentos-astronómicos-en-el-code	Instrumentos astronómicos en el CODE
+98	invitación-acto-de-fundación-de-la-sla-disertaciones	Invitación. Acto de Fundación de la SLA. Disertaciones
+99	la-luna-y-el-día-del-amigo-en-casa-gris	La Luna y el Día del Amigo en Casa Gris
+100	la-super-luna-desde-el-code	La Super Luna desde el CODE
+101	la-órbita-de-la-tierra-leyes-de-kepler	La órbita de la Tierra. Leyes de Kepler
+102	listado-de-miembros-activos-del-code	Listado de Miembros Activos del CODE
+103	los-diarios-soviéticos-y-el-apollo-11	Los diarios soviéticos y el Apollo 11
+104	manuel-rojas-aquije-visita-al-code	Manuel Rojas Aquije visita al CODE
+105	pedido-de-turnos-visitas	Pedido de Turnos Visitas
+106	reloj-de-sol-gnomon-en-sarmiento	Reloj de Sol Gnomon en Sarmiento
+107	reportajes-eclipse-total-de-luna-del-27-de-julio-de-2018	Reportajes Eclipse Total de Luna del 27 de Julio de 2018
+108	visitantes-en-el-code	Visitantes en el CODE
+109	prof-jorge-coghlan	Prof. Jorge Coghlan

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-code-bg: #0d1117;
+  --color-code-surface: #161b22;
+  --color-code-border: #30363d;
+  --color-code-muted: #8b949e;
+  --color-code-text: #e6edf3;
+  --color-code-accent: #f0c419;
+  --color-code-accent-dim: #c9a012;
+  --color-code-brand-red: #c41e3a;
+  --font-sans: "Bitter", "Georgia", "Times New Roman", serif;
+  --font-display: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-code-bg text-code-text antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-balance font-semibold tracking-tight text-code-text;
+  }
+
+  a:not([class]) {
+    @apply text-code-accent underline-offset-4 hover:underline;
+  }
+
+  ::selection {
+    @apply bg-code-accent/30 text-code-text;
+  }
+}

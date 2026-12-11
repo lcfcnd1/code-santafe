@@ -1,0 +1,38 @@
+---
+/**
+ * Ruta dinámica para páginas de contenido (pendiente: render de blocks desde pages.json).
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getAllPages, getPageByPath } from "../lib/pages";
+import { pathToFileSlug } from "../lib/slugs";
+
+export function getStaticPaths() {
+  return getAllPages()
+    .filter((p) => p.path !== "/" && !p.excluded)
+    .map((p) => ({
+      params: { slug: pathToFileSlug(p.path) },
+    }));
+}
+
+const slug = Astro.params.slug ?? "";
+const path = slug.includes("/") ? `/${slug}` : `/${slug}`;
+const page = getPageByPath(path);
+---
+
+<BaseLayout title={page?.displayTitle ?? "Página"}>
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <h1 class="text-3xl font-bold text-code-accent">{page?.displayTitle ?? slug}</h1>
+    {page?.lastUpdated && (
+      <p class="mt-2 text-sm text-code-muted">Última actualización en el sitio anterior: {page.lastUpdated}</p>
+    )}
+    <div class="prose prose-invert mt-8 max-w-none">
+      <p class="text-code-muted">
+        Contenido en migración. Los bloques de esta página se renderizarán en la fase final cuando el inventario de
+        imágenes esté completo.
+      </p>
+      {page?.blocks && (
+        <p class="text-sm text-code-muted">Bloques en JSON: {page.blocks.length}</p>
+      )}
+    </div>
+  </div>
+</BaseLayout>

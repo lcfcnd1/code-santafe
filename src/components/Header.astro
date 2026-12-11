@@ -1,0 +1,74 @@
+---
+import { mainNav } from "../config/navigation";
+import { site } from "../config/site";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-code-border bg-code-bg/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <a href="/" class="group flex items-center gap-3 no-underline">
+      <!-- logo-header-observatorio.jpg y logo-code.png llegan en lotes img-2+ -->
+      <div
+        class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-code-accent bg-code-brand-red text-sm font-bold text-code-accent"
+        aria-hidden="true"
+      >
+        CODE
+      </div>
+      <span class="hidden flex-col sm:flex">
+        <span class="font-display text-sm font-semibold uppercase tracking-wider text-code-accent">
+          {site.shortName}
+        </span>
+        <span class="text-xs text-code-muted">{site.tagline}</span>
+      </span>
+    </a>
+    <a
+      href={`https://wa.me/${site.whatsapp}`}
+      class="rounded-full bg-code-accent px-4 py-2 text-sm font-semibold text-code-bg no-underline transition hover:bg-code-accent-dim"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      WhatsApp
+    </a>
+  </div>
+  <nav class="border-t border-code-border/60" aria-label="Principal">
+    <div class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-2 py-2 text-sm">
+      {
+        mainNav.map((section) => (
+          <details class="group relative shrink-0">
+            <summary class="cursor-pointer list-none rounded-md px-3 py-2 font-medium text-code-text transition hover:bg-code-surface [&::-webkit-details-marker]:hidden">
+              {section.label}
+            </summary>
+            <div class="absolute left-0 top-full z-50 mt-1 max-h-[70vh] min-w-[16rem] overflow-y-auto rounded-lg border border-code-border bg-code-surface py-2 shadow-xl">
+              <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-code-muted">
+                {section.label}
+              </p>
+              <ul class="flex flex-col">
+                {section.items.map((item) => {
+                  const active =
+                    item.href === "/"
+                      ? currentPath === "/"
+                      : currentPath === item.href || currentPath.startsWith(item.href + "/");
+                  return (
+                    <li>
+                      <a
+                        href={item.href}
+                        class:list={[
+                          "block px-3 py-1.5 no-underline transition hover:bg-code-bg",
+                          active ? "text-code-accent" : "text-code-text",
+                          item.highlight && "font-semibold",
+                        ]}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </nav>
+</header>

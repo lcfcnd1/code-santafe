@@ -1,0 +1,33 @@
+---
+import { site } from "../config/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-code-border bg-code-surface">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2">
+    <div>
+      <p class="text-lg font-semibold text-code-accent">{site.name}</p>
+      <p class="mt-2 text-sm text-code-muted">
+        Asociación civil desde {site.foundingYear}. Semper Observandum.
+      </p>
+      <p class="mt-4 text-sm">
+        {site.address.street}, {site.address.area}<br />
+        {site.address.postalCode} {site.address.city}, {site.address.country}
+      </p>
+    </div>
+    <div class="text-sm">
+      <p>
+        <a href={`tel:+${site.whatsapp}`}>{site.phoneDisplay}</a>
+      </p>
+      <p class="mt-2">
+        <a href={`mailto:${site.emails.general}`}>{site.emails.general}</a>
+      </p>
+      <p class="mt-4">
+        <a href={site.social.youtube} target="_blank" rel="noopener noreferrer">YouTube del CODE</a>
+      </p>
+    </div>
+  </div>
+  <p class="border-t border-code-border py-4 text-center text-xs text-code-muted">
+    © {year} CODE — Santa Fe. Sitio en desarrollo (proof of concept).
+  </p>
+</footer>
