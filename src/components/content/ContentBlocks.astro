@@ -1,0 +1,65 @@
+---
+import ContentNodes from "./ContentNodes.astro";
+import { normalizeBlocks, type ContentBlock } from "../../lib/blocks";
+
+interface Props {
+  blocks: ContentBlock[];
+  gallery?: boolean;
+  class?: string;
+}
+
+const { blocks, gallery = false, class: className } = Astro.props;
+const nodes = normalizeBlocks(blocks);
+---
+
+<div class:list={["content-blocks space-y-6", className]}>
+  <ContentNodes nodes={nodes} gallery={gallery} />
+</div>
+
+{gallery && (
+  <dialog
+    id="code-lightbox"
+    class="fixed inset-0 z-[100] max-h-none max-w-none border-0 bg-black/90 p-4 backdrop:bg-black/90 open:flex open:flex-col open:items-center open:justify-center"
+  >
+    <button
+      type="button"
+      class="absolute right-4 top-4 rounded-full bg-code-surface px-3 py-1 text-sm text-code-text"
+      data-lightbox-close
+      aria-label="Cerrar"
+    >
+      Cerrar ✕
+    </button>
+    <img class="max-h-[90vh] max-w-full object-contain" id="code-lightbox-img" alt="" />
+    <p class="mt-2 max-w-2xl text-center text-sm text-code-muted" id="code-lightbox-caption" />
+  </dialog>
+)}
+
+{gallery && (
+  <script>
+    const dialog = document.getElementById("code-lightbox") as HTMLDialogElement | null;
+    const img = document.getElementById("code-lightbox-img") as HTMLImageElement | null;
+    const caption = document.getElementById("code-lightbox-caption") as HTMLElement | null;
+
+    document.querySelectorAll(".lightbox-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.getAttribute("data-lightbox-src");
+        const alt = btn.getAttribute("data-lightbox-alt") ?? "";
+        if (!dialog || !img || !src) return;
+        img.src = src;
+        img.alt = alt;
+        if (caption) caption.textContent = alt;
+        dialog.showModal();
+      });
+    });
+
+    document.querySelectorAll("[data-lightbox-close]").forEach((el) => {
+      el.addEventListener("click", () => dialog?.close());
+    });
+    dialog?.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") dialog?.close();
+    });
+  </script>
+)}

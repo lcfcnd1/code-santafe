@@ -8,13 +8,22 @@ const currentPath = Astro.url.pathname;
 <header class="sticky top-0 z-50 border-b border-code-border bg-code-bg/90 backdrop-blur-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
     <a href="/" class="group flex items-center gap-3 no-underline">
-      <!-- logo-header-observatorio.jpg y logo-code.png llegan en lotes img-2+ -->
-      <div
-        class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-code-accent bg-code-brand-red text-sm font-bold text-code-accent"
-        aria-hidden="true"
-      >
-        CODE
-      </div>
+      <img
+        src="/images/logo-header-observatorio.jpg"
+        alt=""
+        class="h-11 w-auto rounded-sm object-cover ring-1 ring-code-border"
+        width="275"
+        height="183"
+        loading="eager"
+      />
+      <img
+        src="/images/logo-code.png"
+        alt="Logo CODE"
+        class="hidden h-11 w-11 sm:block"
+        width="638"
+        height="638"
+        loading="eager"
+      />
       <span class="hidden flex-col sm:flex">
         <span class="font-display text-sm font-semibold uppercase tracking-wider text-code-accent">
           {site.shortName}

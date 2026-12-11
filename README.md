@@ -44,4 +44,4 @@ Salida: **`dist/`** (directorio a configurar en Cloudflare Pages).
 
 ## Estado actual
 
-**Fase 1 (scaffold):** Astro + navegación + inventario JSON + primer lote de imágenes (`img-1.zip`, 163/618 archivos). Pendiente: render de bloques, lightbox, y lotes img-2…img-5.
+**Fase 2:** Render de bloques desde `pages.json`, lightbox en galerías, home con hero real y archivo completo. Imágenes **427/618** (img-1…img-3). Pendiente: img-4, img-5 y reporte final.

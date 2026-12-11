@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "@fontsource/bitter/400.css";
+@import "@fontsource/bitter/600.css";
+@import "@fontsource/bitter/700.css";
 
 @theme {
   --color-code-bg: #0d1117;

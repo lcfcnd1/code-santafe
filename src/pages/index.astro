@@ -1,16 +1,31 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ContentBlocks from "../components/content/ContentBlocks.astro";
 import { site } from "../config/site";
+import { getPageByPath } from "../lib/pages";
+import type { ContentBlock } from "../lib/blocks";
 
-/** Hero provisional hasta llegar home-02.jpg (img-2+) */
-const heroImage = "/images/actividades-01.jpg";
+const home = getPageByPath("/");
+const homeBlocks = (home?.blocks ?? []) as ContentBlock[];
+/** En home custom hero, se omite la primera imagen de banner del sitio viejo. */
+const contentBlocks = homeBlocks.length > 1 && homeBlocks[0]?.type === "image" ? homeBlocks.slice(1) : homeBlocks;
+
+const osmEmbed = `https://www.openstreetmap.org/export/embed.html?bbox=-60.7100%2C-31.6550%2C-60.6850%2C-31.6350&layer=mapnik&marker=-31.645%2C-60.6975`;
 ---
 
 <BaseLayout>
   <section class="relative overflow-hidden border-b border-code-border">
-    <div class="absolute inset-0 bg-gradient-to-t from-code-bg via-code-bg/80 to-code-bg/30" />
+    <div class="absolute inset-0 bg-gradient-to-t from-code-bg via-code-bg/85 to-code-bg/40" />
     <div class="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
-      <p class="text-sm font-semibold uppercase tracking-widest text-code-accent">Santa Fe, Argentina</p>
+      <img
+        src="/images/logo-code.png"
+        alt="Logo del Centro Observadores del Espacio CODE"
+        class="mb-6 h-24 w-24 drop-shadow-lg"
+        width="638"
+        height="638"
+        loading="eager"
+      />
+      <p class="text-sm font-semibold uppercase tracking-widest text-code-accent">Santa Fe, Argentina · desde 1962</p>
       <h1 class="mt-2 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
         {site.name}
       </h1>
@@ -37,16 +52,16 @@ const heroImage = "/images/actividades-01.jpg";
       </div>
     </div>
     <img
-      src={heroImage}
+      src="/images/home-02.jpg"
       alt="Complejo Astronómico CODE en la Costanera Oeste, junto a la Laguna Setúbal"
-      class="absolute inset-0 -z-10 h-full w-full object-cover opacity-40"
+      class="absolute inset-0 -z-10 h-full w-full object-cover opacity-35"
       loading="eager"
       fetchpriority="high"
     />
   </section>
 
   <section class="mx-auto max-w-6xl px-4 py-12">
-  <div class="grid gap-6 md:grid-cols-3">
+    <div class="grid gap-6 md:grid-cols-3">
       <article class="rounded-xl border border-code-border bg-code-surface p-6">
         <h2 class="text-xl text-code-accent">Horarios</h2>
         <p class="mt-2 text-code-muted">{site.schedule.summary}</p>
@@ -67,26 +82,33 @@ const heroImage = "/images/actividades-01.jpg";
         <a class="mt-4 inline-block text-sm font-semibold no-underline" href="/museos">Museos →</a>
       </article>
       <article id="contacto" class="rounded-xl border border-code-border bg-code-surface p-6">
-        <h2 class="text-xl text-code-accent">Cómo llegar</h2>
+        <h2 class="text-xl text-code-accent">Contacto</h2>
         <p class="mt-2 text-sm text-code-muted">
           {site.address.street}, {site.address.area}
         </p>
         <p class="mt-2 text-sm">
-          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+          <a href={`https://wa.me/${site.whatsapp}`}>WhatsApp {site.phone}</a>
+          {" · "}
+          <a href={`mailto:${site.emails.general}`}>{site.emails.general}</a>
         </p>
         <p class="mt-2 text-sm">
-          WhatsApp: <a href={`https://wa.me/${site.whatsapp}`}>{site.phone}</a>
+          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">Google Maps</a>
         </p>
       </article>
     </div>
+    <div class="mt-8 overflow-hidden rounded-xl border border-code-border">
+      <iframe
+        title="Mapa — Complejo Astronómico CODE, Costanera Oeste, Santa Fe"
+        src={osmEmbed}
+        class="h-64 w-full border-0 md:h-80"
+        loading="lazy"></iframe>
+    </div>
   </section>
 
-  <section class="border-t border-code-border bg-code-surface/50 py-10">
-    <div class="mx-auto max-w-6xl px-4 text-center">
-      <p class="text-code-muted">
-        Scaffold del nuevo sitio — el contenido completo de las 109 páginas se importará cuando lleguen todas las
-        imágenes (img-2…img-5).
-      </p>
+  <section class="border-t border-code-border bg-code-surface/30">
+    <div class="mx-auto max-w-4xl px-4 py-12">
+      <h2 class="mb-6 text-2xl font-bold text-code-accent">Novedades y contenido destacado</h2>
+      <ContentBlocks blocks={contentBlocks} />
     </div>
   </section>
 </BaseLayout>

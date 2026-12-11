@@ -137,7 +137,10 @@ export const mainNav: NavSection[] = [
   {
     id: "contacto",
     label: "Contacto",
-    items: [{ label: "Contacto y ubicación", href: "/#contacto" }],
+    items: [
+      { label: "Contacto y ubicación", href: "/#contacto" },
+      { label: "Archivo completo", href: "/archivo" },
+    ],
   },
 ];
 

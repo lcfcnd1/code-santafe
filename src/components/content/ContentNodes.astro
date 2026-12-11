@@ -1,0 +1,158 @@
+---
+import ContentNodes from "./ContentNodes.astro";
+import {
+  type ContentNode,
+  type ContentBlock,
+  imageSrc,
+  imageExists,
+} from "../../lib/blocks";
+import { renderInline } from "../../lib/inline";
+import { rewriteHref, isExternalHref } from "../../lib/links";
+
+interface Props {
+  nodes: ContentNode[];
+  gallery?: boolean;
+}
+
+const { nodes, gallery = false } = Astro.props;
+
+function alignClass(align?: string): string {
+  if (align === "center") return "text-center";
+  if (align === "right") return "text-right";
+  return "text-left";
+}
+
+function headingTag(level?: number): "h2" | "h3" | "h4" {
+  if (level === 2) return "h2";
+  if (level === 3) return "h3";
+  return "h2";
+}
+
+function imageAlt(block: ContentBlock, pageContext: string): string {
+  if (block.alt?.trim()) return block.alt.trim();
+  const file = block.file?.replace(/^images\//, "").replace(/[-_]\d+\.\w+$/, "").replace(/-/g, " ");
+  return file ? `Imagen: ${file}` : `Fotografía del CODE — ${pageContext}`;
+}
+---
+
+{
+  nodes.map((node) => {
+    if (node.type === "columns") {
+      const cols = node.columns.length;
+      const grid =
+        cols >= 3 ? "md:grid-cols-3" : cols === 2 ? "md:grid-cols-2" : "md:grid-cols-1";
+      return (
+        <div class:list={["grid gap-6", grid]}>
+          {node.columns.map((col) => (
+            <div class="space-y-4">
+              <ContentNodes nodes={col} gallery={gallery} />
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    const block = node.block;
+
+    if (block.type === "divider") {
+      return <hr class="border-code-border" />;
+    }
+
+    if (block.type === "heading" && block.text) {
+      const Tag = headingTag(block.level);
+      return (
+        <Tag class="text-2xl font-bold text-code-accent md:text-3xl" set:html={renderInline(block.text)} />
+      );
+    }
+
+    if (block.type === "paragraph" && block.text) {
+      return (
+        <p
+          class:list={["leading-relaxed text-code-text/95", alignClass(block.align)]}
+          set:html={renderInline(block.text)}
+        />
+      );
+    }
+
+    if (block.type === "list" && block.items?.length) {
+      const ListTag = block.ordered ? "ol" : "ul";
+      const listClass = block.ordered ? "list-decimal" : "list-disc";
+      return (
+        <ListTag class:list={["ms-5 space-y-2 text-code-text/95", listClass]}>
+          {block.items.map((item) => (
+            <li set:html={renderInline(item)} />
+          ))}
+        </ListTag>
+      );
+    }
+
+    if (block.type === "embed_placeholder") {
+      return (
+        <p class="rounded-lg border border-dashed border-code-border bg-code-surface/50 px-4 py-3 text-sm text-code-muted">
+          Contenido incrustado no disponible en el sitio anterior (video o documento).
+        </p>
+      );
+    }
+
+    if (block.type === "image") {
+      const src = imageSrc(block.file);
+      const exists = imageExists(block.file);
+      const alt = imageAlt(block, "archivo CODE");
+      const wrapClass = gallery
+        ? "group block w-full overflow-hidden rounded-lg border border-code-border bg-code-surface"
+        : "my-2";
+
+      const imgEl = exists && src ? (
+        <img
+          src={src}
+          alt={alt}
+          width="1200"
+          height="800"
+          loading="lazy"
+          decoding="async"
+          class:list={[
+            "h-auto max-w-full",
+            gallery ? "w-full object-cover transition duration-300 group-hover:scale-[1.02]" : "mx-auto rounded-lg",
+          ]}
+          data-lightbox={gallery ? src : undefined}
+        />
+      ) : (
+        <span class="flex min-h-24 items-center justify-center rounded-lg bg-code-surface px-4 py-6 text-center text-sm text-code-muted">
+          Imagen pendiente ({block.file?.replace(/^images\//, "") ?? "sin archivo"})
+        </span>
+      );
+
+      const inner = gallery && exists ? (
+        <button
+          type="button"
+          class="lightbox-trigger w-full cursor-zoom-in text-left"
+          data-lightbox-src={src}
+          data-lightbox-alt={alt}
+        >
+          {imgEl}
+        </button>
+      ) : (
+        imgEl
+      );
+
+      const linked =
+        block.link && exists ? (
+          <a
+            href={rewriteHref(block.link)}
+            class="block no-underline"
+            {...(isExternalHref(rewriteHref(block.link))
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+          >
+            {inner}
+          </a>
+        ) : (
+          inner
+        );
+
+      return <figure class={wrapClass}>{linked}</figure>;
+    }
+
+    return null;
+  })
+}

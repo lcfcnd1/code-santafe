@@ -1,18 +1,14 @@
 # Estado de imágenes
 
-| Lote | Estado | Archivos en `public/images/` |
-|------|--------|------------------------------|
-| img-1.zip | **Extraído** (esta corrida) | 163 |
-| img-2.zip | Pendiente | — |
-| img-3.zip | Pendiente | — |
+| Lote | Estado | Archivos acumulados en `public/images/` |
+|------|--------|----------------------------------------|
+| img-1.zip | Extraído | 163 |
+| img-2.zip | **Extraído** | — |
+| img-3.zip | **Extraído** | **427** |
 | img-4.zip | Pendiente | — |
 | img-5.zip | Pendiente | — |
 | **Total esperado** | | **618** |
 
-Archivos críticos aún no presentes en img-1 (entre otros):
+Verificación JSON → disco (al 427 archivos): ~192 nombres de imagen referenciados en `pages.json` siguen faltando (principalmente `untitled-page-1-*`, secciones con acentos normalizados, etc.); deberían llegar en img-4 e img-5.
 
-- `home-*.jpg` / hero del complejo
-- `logo-code.png`
-- `logo-header-observatorio.jpg`
-
-El scaffold usa imágenes provisionales hasta el lote que los incluya.
+Logos y `home-*` ya disponibles desde img-2/img-3.

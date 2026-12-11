@@ -1,10 +1,9 @@
 ---
-/**
- * Ruta dinámica para páginas de contenido (pendiente: render de blocks desde pages.json).
- */
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ContentBlocks from "../components/content/ContentBlocks.astro";
 import { getAllPages, getPageByPath } from "../lib/pages";
 import { pathToFileSlug } from "../lib/slugs";
+import { countImages, isGalleryHeavy, type ContentBlock } from "../lib/blocks";
 
 export function getStaticPaths() {
   return getAllPages()
@@ -14,25 +13,27 @@ export function getStaticPaths() {
     }));
 }
 
-const slug = Astro.params.slug ?? "";
-const path = slug.includes("/") ? `/${slug}` : `/${slug}`;
+const slugParam = Astro.params.slug ?? "";
+const path = `/${slugParam}`;
 const page = getPageByPath(path);
+const blocks = (page?.blocks ?? []) as ContentBlock[];
+const fileSlug = pathToFileSlug(path);
+const gallery = isGalleryHeavy(fileSlug, countImages(blocks));
 ---
 
-<BaseLayout title={page?.displayTitle ?? "Página"}>
-  <div class="mx-auto max-w-3xl px-4 py-12">
-    <h1 class="text-3xl font-bold text-code-accent">{page?.displayTitle ?? slug}</h1>
-    {page?.lastUpdated && (
-      <p class="mt-2 text-sm text-code-muted">Última actualización en el sitio anterior: {page.lastUpdated}</p>
-    )}
-    <div class="prose prose-invert mt-8 max-w-none">
-      <p class="text-code-muted">
-        Contenido en migración. Los bloques de esta página se renderizarán en la fase final cuando el inventario de
-        imágenes esté completo.
-      </p>
-      {page?.blocks && (
-        <p class="text-sm text-code-muted">Bloques en JSON: {page.blocks.length}</p>
+<BaseLayout title={page?.displayTitle}>
+  <article class="mx-auto max-w-4xl px-4 py-10">
+    <header class="mb-8 border-b border-code-border pb-6">
+      <h1 class="text-3xl font-bold text-code-accent md:text-4xl">{page?.displayTitle}</h1>
+      {page?.lastUpdated && (
+        <p class="mt-2 text-sm text-code-muted">
+          Última actualización en el sitio anterior: {page.lastUpdated}
+        </p>
       )}
-    </div>
-  </div>
+    </header>
+  <ContentBlocks blocks={blocks} gallery={gallery} />
+    <footer class="mt-12 border-t border-code-border pt-6 text-sm text-code-muted">
+      <a href="/archivo" class="no-underline hover:text-code-accent">← Archivo de páginas</a>
+    </footer>
+  </article>
 </BaseLayout>

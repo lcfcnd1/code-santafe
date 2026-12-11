@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getAllPages } from "../lib/pages";
+import { mainNav } from "../config/navigation";
+
+const pages = getAllPages()
+  .filter((p) => !p.excluded)
+  .sort((a, b) => a.displayTitle.localeCompare(b.displayTitle, "es"));
+
+const inNav = new Set(
+  mainNav.flatMap((s) => s.items.map((i) => (i.href === "/" ? "/" : i.href))),
+);
+---
+
+<BaseLayout
+  title="Archivo completo"
+  description="Todas las páginas migradas del sitio ObsCODE del Complejo Astronómico CODE."
+>
+  <div class="mx-auto max-w-4xl px-4 py-12">
+    <h1 class="text-3xl font-bold text-code-accent">Archivo de páginas</h1>
+    <p class="mt-3 text-code-muted">
+      Listado de las {pages.length} páginas con contenido. Las vacías del sitio anterior están documentadas en el plan
+      de navegación.
+    </p>
+    <ul class="mt-8 columns-1 gap-x-8 space-y-2 text-sm sm:columns-2">
+      {
+        pages.map((p) => (
+          <li>
+            <a
+              href={p.path}
+              class:list={["no-underline hover:text-code-accent", !inNav.has(p.path) && "text-code-muted"]}
+            >
+              {p.displayTitle}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

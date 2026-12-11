@@ -1,13 +1,8 @@
 import pagesData from "../data/pages.json";
 import { googleUrlToPath, RENAMED_PAGES, EXCLUDED_EMPTY_SLUGS } from "./slugs";
+import type { ContentBlock } from "./blocks";
 
-export type ContentBlock = {
-  type: string;
-  text?: string;
-  html?: string;
-  images?: { file: string; alt?: string }[];
-  links?: { href: string; label: string }[];
-};
+export type { ContentBlock };
 
 export type SitePage = {
   index: number;
